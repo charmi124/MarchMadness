@@ -292,6 +292,8 @@ accuracies = [
     baseline_acc * 100
 ]
 
+
+#model comparison visual
 plt.figure(figsize=(8, 5))
 
 bars = plt.bar(
@@ -309,3 +311,30 @@ plt.tight_layout()
 
 plt.savefig("model_accuracy.png", dpi=300)
 plt.show()
+
+
+# Step 14: Logistic Regression Coefficient Graph
+
+coefficients = log_model.coef_[0]
+
+plt.figure(figsize=(9, 5))
+
+bars = plt.barh(
+    features,
+    coefficients,
+    color=["steelblue" if c > 0 else "orange"
+           for c in coefficients]
+)
+
+plt.axvline(0, color="black", linewidth=1)
+
+plt.bar_label(bars, fmt="%.4f", padding=3)
+
+plt.xlabel("Coefficient Value (Standardized Features)")
+plt.title("Logistic Regression Feature Coefficients")
+plt.tight_layout()
+
+plt.savefig("logistic_coefficients.png", dpi=300)
+plt.show()
+
+print("hello testing!!")
