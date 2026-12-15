@@ -337,4 +337,3 @@ plt.tight_layout()
 plt.savefig("logistic_coefficients.png", dpi=300)
 plt.show()
 
-print("hello testing!!")
