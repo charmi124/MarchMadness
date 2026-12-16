@@ -275,10 +275,16 @@ print("Logistic Regression Accuracy:", log_test_acc)
 print("KNN Accuracy:", knn_test_acc)
 print("Baseline Accuracy:", baseline_acc)
 
-"""print("\nBrier Scores:")
-print("Logistic Regression:", log_brier)
-print("KNN:", knn_brier)
-"""
+
+log_prob = log_model.predict_proba(X_test_scaled)[:, 1]
+knn_prob = knn_final.predict_proba(X_test_scaled)[:, 1]
+
+log_brier = brier_score_loss(y_test, log_prob)
+knn_brier = brier_score_loss(y_test, knn_prob)
+
+print("Logistic Regression Brier Score:", log_brier)
+print("KNN Brier Score:", knn_brier)
+
 
 models = [
     "Logistic Regression",
@@ -338,3 +344,95 @@ plt.savefig("logistic_coefficients.png", dpi=300)
 plt.show()
 
 
+
+#KNN Validation Accuracy Graph
+
+k_values = [3, 5, 7, 9, 11, 15, 21, 31]
+validation_accuracies = []
+
+for k in k_values:
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train_scaled, y_train)
+
+    predictions = model.predict(X_val_scaled)
+    accuracy = accuracy_score(y_val, predictions)
+
+    validation_accuracies.append(accuracy * 100)
+
+plt.figure(figsize=(9, 5))
+
+plt.plot(
+    k_values,
+    validation_accuracies,
+    marker="o",
+    color="steelblue"
+)
+
+plt.scatter(
+    best_k,
+    best_accuracy * 100,
+    color="orange",
+    s=120,
+    label=f"Selected K = {best_k}"
+)
+
+plt.xlabel("Number of Neighbors (K)")
+plt.ylabel("Validation Accuracy (%)")
+plt.title("KNN Validation Accuracy for Different K Values")
+plt.xticks(k_values)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+plt.savefig("knn_validation.png", dpi=300)
+plt.show()
+
+
+#Brier Score Comparison
+
+model_names = ["Logistic Regression", "KNN"]
+
+brier_scores = [log_brier, knn_brier]
+
+plt.figure(figsize=(8, 5))
+
+bars = plt.bar(
+    model_names,
+    brier_scores,
+    color=["steelblue", "orange"]
+)
+
+plt.bar_label(bars, fmt="%.4f")
+
+plt.ylabel("Brier Score (Lower is Better)")
+plt.title("Comparison of Model Brier Scores")
+plt.ylim(0, 0.30)
+plt.tight_layout()
+
+plt.savefig("brier_scores.png", dpi=300)
+plt.show()
+
+
+# Training, Validation, and Testing Split Graph
+
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent / "wiki_figures"
+folder.mkdir(exist_ok=True)
+
+groups = ["Training", "Validation", "Testing"]
+counts = [len(train), len(validation), len(test)]
+
+plt.figure(figsize=(8, 5))
+
+bars = plt.bar(groups, counts, color=["steelblue", "orange", "gray"])
+plt.bar_label(bars)
+
+plt.title("Training, Validation, and Testing Split")
+plt.ylabel("Number of Games")
+plt.ylim(0, max(counts) * 1.2)
+
+plt.tight_layout()
+plt.savefig(folder / "data_split.png", dpi=300)
+plt.show()
