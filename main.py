@@ -313,7 +313,7 @@ plt.savefig("model_accuracy.png", dpi=300)
 plt.show()
 
 
-# Step 14: Logistic Regression Coefficient Graph
+#Logistic Regression Coefficient Graph
 
 coefficients = log_model.coef_[0]
 
