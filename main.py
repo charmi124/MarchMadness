@@ -1,10 +1,8 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from pathlib import Path
-
-folder = Path(__file__).resolve().parent / "wiki_figures"
-folder.mkdir(exist_ok=True)
+import os
+os.makedirs("figures", exist_ok=True)
 
 regular = pd.read_csv("data/MRegularSeasonCompactResults.txt")
 tournament = pd.read_csv("data/MNCAATourneyCompactResults.txt")
@@ -319,7 +317,7 @@ plt.title("Comparison of Model Prediction Accuracy")
 plt.ylim(0, 100)
 plt.tight_layout()
 
-plt.savefig("model_accuracy.png", dpi=300)
+plt.savefig("figures/model_accuracy.png", dpi=300)
 plt.show()
 
 
@@ -344,7 +342,7 @@ plt.xlabel("Coefficient Value (Standardized Features)")
 plt.title("Logistic Regression Feature Coefficients")
 plt.tight_layout()
 
-plt.savefig("logistic_coefficients.png", dpi=300)
+plt.savefig("figures/logistic_coefficients.png", dpi=300)
 plt.show()
 
 
@@ -388,7 +386,7 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.tight_layout()
 
-plt.savefig(folder / "knn_validation.png", dpi=300)
+plt.savefig("figures/knn_validation.png", dpi=300)
 plt.show()
 
 
@@ -413,17 +411,11 @@ plt.title("Comparison of Model Brier Scores")
 plt.ylim(0, 0.30)
 plt.tight_layout()
 
-plt.savefig(folder / "brier_scores.png", dpi=300)
+plt.savefig("figures/brier_scores.png", dpi=300)
 plt.show()
 
 
 # Training, Validation, and Testing Split Graph
-
-import matplotlib.pyplot as plt
-from pathlib import Path
-
-folder = Path(__file__).resolve().parent / "wiki_figures"
-folder.mkdir(exist_ok=True)
 
 groups = ["Training", "Validation", "Testing"]
 counts = [len(train), len(validation), len(test)]
@@ -438,6 +430,6 @@ plt.ylabel("Number of Games")
 plt.ylim(0, max(counts) * 1.2)
 
 plt.tight_layout()
-plt.savefig(folder / "data_split.png", dpi=300)
+plt.savefig("figures/data_split.png", dpi=300)
 plt.show()
 
