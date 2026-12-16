@@ -8,35 +8,29 @@ regular = pd.read_csv("data/MRegularSeasonCompactResults.txt")
 tournament = pd.read_csv("data/MNCAATourneyCompactResults.txt")
 seeds = pd.read_csv("data/MNCAATourneySeeds.txt")
 
-# Display first five rows
 print(regular.head())
 print(tournament.head())
 print(seeds.head())
 
-# Display dataset sizes
 print("Regular season:", regular.shape)
 print("Tournament:", tournament.shape)
 print("Seeds:", seeds.shape)
 
-# Display column names
 print("\nColumn Names:")
 print(regular.columns.tolist())
 print(tournament.columns.tolist())
 print(seeds.columns.tolist())
 
-# Check for missing values
 print("\nMissing Values:")
 print(regular.isnull().sum())
 print(tournament.isnull().sum())
 print(seeds.isnull().sum())
 
-# Check for duplicate rows
 print("\nDuplicate Rows:")
 print(regular.duplicated().sum())
 print(tournament.duplicated().sum())
 print(seeds.duplicated().sum())
 
-# Check the years covered
 print("\nSeason Range:")
 print("Regular:", regular["Season"].min(), regular["Season"].max())
 print("Tournament:", tournament["Season"].min(), tournament["Season"].max())
@@ -47,7 +41,7 @@ seeds["SeedNum"] = seeds["Seed"].str[1:3].astype(int)
 print("\nCleaned Tournament Seeds:")
 print(seeds.head())
 
-# Step 5: Clean tournament seed data
+# Clean tournament seed data
 seeds["SeedNum"] = seeds["Seed"].str[1:3].astype(int)
 
 print("\nCleaned Tournament Seeds:")
@@ -86,7 +80,6 @@ print(team_stats.head())
 print("Dataset size:", team_stats.shape)
 
 
-
 team_data = pd.merge( 
     team_stats,
     seeds[["Season", "TeamID", "SeedNum"]],
@@ -122,7 +115,6 @@ print("Columns:", matchups.columns.tolist())
 
 a_won = matchups["WTeamID"] < matchups["LTeamID"]
 
-# Create a new dataset
 model_data = pd.DataFrame()
 
 model_data["Season"] = matchups["Season"]
@@ -163,7 +155,6 @@ print("\nMissing Values:")
 print(model_data.isnull().sum())
 
 # Split into training/test sets
-
 train = model_data[model_data["Season"] <= 2015]
 
 validation = model_data[
@@ -301,6 +292,7 @@ accuracies = [
 ]
 
 
+#------ figures ------
 #model comparison visual
 plt.figure(figsize=(8, 5))
 
